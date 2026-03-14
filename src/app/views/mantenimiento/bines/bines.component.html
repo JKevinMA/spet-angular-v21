@@ -1,0 +1,45 @@
+<c-card>
+  <c-card-body>
+    <c-row class="justify-content-between">
+      <c-col>
+        <h5 cCardTitle>Bines</h5>
+      </c-col>
+      <c-col class="text-end">
+        <button (click)="openAddModal()" cButton color="primary" size="sm"><i class="bi bi-plus-lg"></i> Agregar Bin</button>
+      </c-col>
+    </c-row>
+    <h6 cCardSubtitle class="text-medium-emphasis mb-3">Mantenimiento de Bines</h6>
+    <div class="border-top border-start border-end">
+      <c-row class="p-2 g-2">
+        <c-col md="auto">
+          <button cButton color="secondary" size="sm" (click)="onExportAllRecordsClick()"><i
+              class="bi bi-download me-1"></i>Exportar</button>
+        </c-col>
+        <c-col>
+          <c-input-group sizing="sm">
+            <input type="text" [(ngModel)]="searchText" cFormControl placeholder="Buscar en la tabla..." />
+            <span cInputGroupText><i class="bi bi-search"></i></span>
+          </c-input-group>
+        </c-col>
+      </c-row>
+    </div>
+    <ag-grid-angular [gridOptions]="gridOptions" [theme]="currentTheme()" [quickFilterText]="searchText()"
+      height="fixed" [rowData]="rowData()" [columnDefs]="colDefs" (gridReady)="onGridReady($event)" />
+  </c-card-body>
+</c-card>
+
+<app-bin-modal-form (onSaved)="loadData()"></app-bin-modal-form>
+
+<c-modal id="deleteConfirmModal" [visible]="visibleDeleteModal()" (visibleChange)="visibleDeleteModal.set($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Confirmar Eliminación</h5>
+    <button cModalToggle="deleteConfirmModal" cButtonClose></button>
+  </c-modal-header>
+  <c-modal-body>
+    ¿Estás seguro que deseas eliminar el Bin <strong>{{ binToDelete()?.idBin }} - {{ binToDelete()?.descripcion }}</strong>?
+  </c-modal-body>
+  <c-modal-footer>
+    <button cButton color="danger" size="sm" class="text-white" (click)="confirmDelete()">Eliminar</button>
+    <button cButton color="secondary" size="sm" cModalToggle="deleteConfirmModal">Cancelar</button>
+  </c-modal-footer>
+</c-modal>

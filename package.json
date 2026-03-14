@@ -1,0 +1,89 @@
+{
+  "name": "coreui-pro-angular-admin-template",
+  "version": "5.6.15",
+  "copyright": "Copyright 2026 creativeLabs Łukasz Holeczek",
+  "author": "The CoreUI Team (https://github.com/orgs/coreui/people) and contributors",
+  "homepage": "https://coreui.io/angular",
+  "config": {
+    "theme": "modern",
+    "coreui_library_short_version": "5.6",
+    "coreui_library_docs_url": "https://coreui.io/angular/docs/"
+  },
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "prebuild": "ng test --watch=false --browsers=ChromeHeadless",
+    "test": "ng test --aot=true",
+    "zip": "git archive -o $npm_package_name-$npm_package_config_theme-v$npm_package_version.zip -9 HEAD"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "^21.1.5",
+    "@angular/cdk": "^21.1.5",
+    "@angular/common": "^21.1.5",
+    "@angular/compiler": "^21.1.5",
+    "@angular/core": "^21.1.5",
+    "@angular/forms": "^21.1.5",
+    "@angular/google-maps": "^21.1.5",
+    "@angular/language-service": "^21.1.5",
+    "@angular/localize": "^21.1.5",
+    "@angular/platform-browser": "^21.1.5",
+    "@angular/platform-browser-dynamic": "^21.1.5",
+    "@angular/router": "^21.1.5",
+    "@coreui/angular-chartjs": "~5.6.16",
+    "@coreui/angular-pro": "~5.6.15",
+    "@coreui/chartjs": "~4.2.0",
+    "@coreui/coreui-pro": "~5.23.0",
+    "@coreui/icons": "^3.0.1",
+    "@coreui/icons-angular": "~5.6.15",
+    "@coreui/utils": "^2.0.2",
+    "@fullcalendar/angular": "^6.1.20",
+    "@fullcalendar/core": "^6.1.20",
+    "@fullcalendar/daygrid": "^6.1.20",
+    "@fullcalendar/interaction": "^6.1.20",
+    "@fullcalendar/list": "^6.1.20",
+    "@fullcalendar/timegrid": "^6.1.20",
+    "@googlemaps/js-api-loader": "^1.16.10",
+    "@googlemaps/markerclusterer": "^2.6.2",
+    "@popperjs/core": "^2.11.8",
+    "ag-grid-angular": "^35.1.0",
+    "bootstrap-icons": "^1.13.1",
+    "chart.js": "^4.5.1",
+    "date-fns": "^4.1.0",
+    "lodash-es": "^4.17.23",
+    "ngx-scrollbar": "^13.0.3",
+    "rxjs": "~7.8.2",
+    "tslib": "^2.8.1",
+    "xlsx": "^0.18.5",
+    "zone.js": "~0.16.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.1.5",
+    "@angular/cli": "^21.1.5",
+    "@angular/compiler-cli": "^21.1.5",
+    "@types/google.maps": "^3.58.1",
+    "@types/jasmine": "^6.0.0",
+    "@types/lodash-es": "^4.17.12",
+    "@types/node": "^24.10.13",
+    "@types/xlsx": "^0.0.35",
+    "jasmine-core": "^6.1.0",
+    "karma": "^6.4.4",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-coverage": "^2.2.1",
+    "karma-jasmine": "^5.1.0",
+    "karma-jasmine-html-reporter": "^2.2.0",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || ^24.0.0",
+    "npm": ">=10"
+  },
+  "overrides": {
+    "@fullcalendar/angular": {
+      "@angular/common": "^21.1.0",
+      "@angular/core": "^21.1.0"
+    }
+  }
+}

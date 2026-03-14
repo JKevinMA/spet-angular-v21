@@ -1,0 +1,74 @@
+<c-card>
+  <c-card-body>
+    <c-row class="justify-content-between">
+      <c-col>
+        <h5 cCardTitle>Instituciones</h5>
+      </c-col>
+      <c-col class="text-end">
+        <button cModalToggle="addInstitucionModal" cButton color="primary" size="sm"><i class="bi bi-plus-lg"></i>
+          Agregar Institución</button>
+      </c-col>
+    </c-row>
+    <h6 cCardSubtitle class="text-medium-emphasis mb-3">Mantenimiento de Instituciones</h6>
+    <div class="border-top border-start border-end">
+      <c-row class="p-2 g-2">
+        <c-col md="auto">
+          <button cButton color="secondary" size="sm" (click)="onExportAllRecordsClick()"><i
+              class="bi bi-download me-1"></i>Exportar</button>
+        </c-col>
+        <c-col>
+          <c-input-group sizing="sm">
+            <input type="text" [(ngModel)]="searchText" cFormControl placeholder="Buscar en la tabla..." />
+            <span cInputGroupText><i class="bi bi-search"></i></span>
+          </c-input-group>
+        </c-col>
+      </c-row>
+    </div>
+    <ag-grid-angular [gridOptions]="gridOptions" [theme]="currentTheme()" [quickFilterText]="searchText()"
+      height="fixed" [rowData]="rowData()" [columnDefs]="colDefs" (gridReady)="onGridReady($event)" />
+  </c-card-body>
+</c-card>
+<c-modal id="configureParametersModal" close [visible]="visibleConfigureModal()" size="lg"
+  (visibleChange)="visibleConfigureModal.set($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Configurar</h5>
+    <button cModalToggle="configureParametersModal" cButtonClose></button>
+  </c-modal-header>
+  <c-modal-body>
+    <c-row [xs]="1" [md]="2" [lg]="3" class="g-3">
+      @for (option of optionsToConfigure; track $index) {
+      <c-col>
+        <c-card class="h-100 text-center border-top-primary border-top-3 cursor-pointer card-clickeable"
+          (click)="onOptionSelect(option)" role="button" tabindex="0" (keydown.enter)="onOptionSelect(option)"
+          (keydown.space)="onOptionSelect(option)">
+          <c-card-body>
+            <i class="bi {{option.icon}} fs-2 text-primary"></i>
+            <h6 class="mt-2">{{option.label}}</h6>
+            <p class="small text-muted mt-3 mb-0">Haz clic para configurar</p>
+          </c-card-body>
+        </c-card>
+      </c-col>
+      }
+    </c-row>
+  </c-modal-body>
+  <c-modal-footer>
+    <button cButton color="secondary" size="sm" cModalToggle>Cerrar</button>
+  </c-modal-footer>
+</c-modal>
+<app-institucion-modal-form></app-institucion-modal-form>
+
+<c-modal id="deleteConfirmModal" [visible]="visibleDeleteModal()" (visibleChange)="visibleDeleteModal.set($event)">
+  <c-modal-header>
+    <h5 cModalTitle>Confirmar Eliminación</h5>
+    <button cModalToggle="deleteConfirmModal" cButtonClose></button>
+  </c-modal-header>
+  <c-modal-body>
+    ¿Estás seguro que deseas eliminar la institución <strong>{{ institucionToDelete()?.descripcion }}</strong>?
+  </c-modal-body>
+  <c-modal-footer>
+    <button cButton color="danger" size="sm" class="text-white" (click)="confirmDelete()">Eliminar</button>
+    <button cButton color="secondary" size="sm" cModalToggle="deleteConfirmModal">Cancelar</button>
+  </c-modal-footer>
+</c-modal>
+
+<button cButton (click)="abrirModalExample()">Click Aqui</button>

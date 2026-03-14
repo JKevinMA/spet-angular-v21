@@ -1,0 +1,192 @@
+/* Estilo base */
+:host {
+  display: block;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.cursor-default {
+  cursor: default;
+}
+
+/* Estilos de la tabla */
+table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+table td {
+  padding: 0.15rem 0.55rem !important;
+  font-size: 0.75rem;
+  vertical-align: middle;
+}
+
+/* th {
+  user-select: none;
+  background-color: #f8f9fa;
+  font-weight: 600;
+} */
+
+/* Redimensionador de columnas */
+.column-resizer {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  cursor: col-resize;
+  background-color: transparent;
+  border-right: 2px solid transparent;
+  margin-left: auto;
+  transition: background-color 0.2s ease;
+}
+
+.column-resizer:hover {
+  background-color: #0c63e4;
+  border-right-color: #0c63e4;
+}
+
+/* Encabezado con flexbox */
+th>div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+/* Encabezados centrados */
+th {
+  text-align: center;
+  padding: 0.45rem !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+th .header-content {
+  justify-content: center !important;
+}
+
+/* Iconos en encabezado */
+svg {
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+
+/* Estado de filas seleccionadas */
+tr.table-active {
+  background-color: rgba(13, 110, 253, 0.1) !important;
+}
+
+/* Select de tamaño de página */
+.form-select-sm {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+
+/* Asegurar que el dropdown sea visible en la tabla */
+.table-responsive {
+  position: relative;
+  overflow: visible;
+}
+
+/* Alineación vertical */
+th,
+td {
+  vertical-align: middle;
+}
+
+/* Eliminar flecha/caret predeterminada de botones dropdown en tablas */
+/* button[cDropdownToggle]::after,
+.dropdown-toggle::after {
+  display: none !important;
+}
+ */
+
+.filter-value {
+  font-size: 0.7rem;
+}
+
+/* Indicador de filtro activo */
+button[cDropdownToggle][color="primary"] {
+  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.25);
+  transition: all 0.2s ease;
+}
+
+button[cDropdownToggle][color="primary"]:hover {
+  box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.35);
+}
+
+.badge {
+  font-size: 0.5rem;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Contenedor principal de filtros */
+.filter-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contenedor de valores con scroll */
+.filter-container {
+  max-height: 200px;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.filter-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.filter-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.filter-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.filter-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Estilos de paginación */
+c-pagination span[cPageLink] {
+  cursor: pointer;
+}
+
+/* loader overlay */
+.table-container {
+  position: relative;
+}
+.loader-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+c-pagination span[cPageLink]:not([disabled]) {
+  cursor: pointer;
+}

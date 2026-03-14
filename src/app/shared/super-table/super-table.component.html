@@ -1,0 +1,187 @@
+<!-- Toolbar -->
+
+<div id="toolbar" class="px-3 py-3 border-top border-start border-end">
+  <!-- <c-container fluid> -->
+  <c-row [gutter]="{gx:3}">
+    <c-col md="auto">
+      <button cButton color="primary" variant="outline" size="sm" (click)="exportToExcel()"><i
+          class="bi bi-download"></i> Exportar a Excel</button>
+    </c-col>
+    <!-- <c-col>
+        <ng-container *ngTemplateOutlet="toolbarContent"></ng-container>
+      </c-col> -->
+        <c-col>
+      <c-input-group sizing="sm">
+        <input type="text" aria-describedby="input-buscar" aria-label="Buscar" cFormControl placeholder="Buscar"
+          [(ngModel)]="searchTermValue" (keyup)="onSearch(searchTermValue)" />
+        <span cInputGroupText id="input-buscar"><i class="bi bi-search"></i></span>
+      </c-input-group>
+    </c-col>
+  </c-row>
+  <!-- </c-container> -->
+</div>
+<!-- Tabla -->
+<div class="table-responsive">
+  <table bordered cTable small [responsive]="true">
+    <!-- Thead -->
+    <thead>
+      <tr>
+        <!-- Checkbox para seleccionar todos -->
+        <th style="width: 40px" *ngIf="enableSelection">
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input" [checked]="allSelected()" (change)="toggleAllSelection()"
+              id="selectAll" />
+            <label class="form-check-label" for="selectAll"></label>
+          </div>
+        </th>
+        <th *ngFor="let column of columns" [style.width]="getColumnWidth(column)"
+          [ngClass]="['position-relative', getColumnClass(column)]">
+          <div class="d-flex align-items-center justify-content-center gap-2 header-content">
+            <span class="cursor-pointer" (click)="onSort(column)" [ngClass]="{ 'fw-bold': sortColumn() === column.key }">
+              {{ column.label }}
+              <svg *ngIf="sortColumn() === column.key" cIcon
+                [name]="sortDirection() === 'asc' ? 'cilArrowTop' : 'cilArrowBottom'" size="sm" class="ms-1"></svg>
+            </span>
+            <c-dropdown autoClose="outside" [id]="column.key + '-dropdown'">
+              <ng-container *ngIf="column.filterable || column.sortable">
+                <button cButton cDropdownToggle [color]="hasActiveFilters(column) ? 'ghost-primary' : 'ghost-secondary'" size="sm" [caret]="false"
+                  (click)="toggleDropdown(column.key); $event.stopPropagation()">
+                  <i class="bi bi-filter"></i>
+                </button>
+              </ng-container>
+              <ul cDropdownMenu [style.min-width]="'220px'">
+                <h6 cDropdownHeader>Ordenar valores</h6>
+                <li *ngIf="column.sortable">
+                  <button (click)="onSortColumnAZ(column); closeAllDropdowns(); $event.stopPropagation()" cDropdownItem>
+                    <i class="bi bi-sort-alpha-down me-2"></i> <span class="filter-value">Ordenar de A a
+                      Z</span></button>
+                </li>
+                <li *ngIf="column.sortable">
+                  <button (click)="onSortColumnZA(column); closeAllDropdowns(); $event.stopPropagation()" cDropdownItem>
+                    <i class="bi bi-sort-alpha-down-alt me-2"></i> <span class="filter-value">Ordenar de Z a
+                      A</span></button>
+                </li>
+                <li>
+                  <hr crDropdownDivider *ngIf="column.filterable && column.sortable" />
+                </li>
+                <h6 *ngIf="column.filterable" cDropdownHeader>Filtrar por valores</h6>
+                <div *ngIf="column.filterable" class="filter-wrapper">
+                  <div class="px-3 py-2">
+                    <div class="form-check">
+                      <input type="checkbox" class="form-check-input" [id]="'select-all-' + column.key"
+                        [checked]="getSelectedFilterCount(column) === getUniqueColumnValues(column).length"
+                        [indeterminate]="getSelectedFilterCount(column) > 0 && getSelectedFilterCount(column) < getUniqueColumnValues(column).length"
+                        (change)="toggleAllFilters(column, $event)" (click)="$event.stopPropagation()" />
+                      <label class="mb-0 filter-value" [for]="'select-all-' + column.key"
+                        (click)="$event.stopPropagation()"><strong>Seleccionar todo</strong></label>
+                    </div>
+                  </div>
+                  <div class="filter-container px-3">
+                    <div *ngFor="let value of getUniqueColumnValues(column)" class="form-check">
+                      <input type="checkbox" class="form-check-input" [id]="'filter-' + column.key + '-' + value"
+                        [checked]="isFilterValueSelected(column, value)"
+                        (change)="toggleFilterValue(column, value, $event)" (click)="$event.stopPropagation()" />
+                      <label class="mb-0 filter-value" [for]="'filter-' + column.key + '-' + value"
+                        (click)="$event.stopPropagation()">{{ value }}</label>
+                    </div>
+                  </div>
+                  <div class="px-3 py-2 border-top">
+                    <div class="mb-2 text-end">
+                      <button class="btn btn-link btn-sm p-0" cDropdownClose
+                        (click)="clearColumnFilter(column); $event.stopPropagation()">
+                        Limpiar filtro
+                      </button>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2">
+                      <button cButton cDropdownClose color="primary" size="sm" (click)="applyColumnFilters(column);">
+                        Aceptar
+                      </button>
+                      <button cButton cDropdownClose color="secondary" size="sm" (click)="clearColumnFilter(column);">
+                        Cancelar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </ul>
+            </c-dropdown>
+
+
+            <!-- Indicador de redimensionamiento -->
+            <div *ngIf="column.resizable && !$last" class="column-resizer"
+              (mousedown)="startColumnResize(column.key, $event)" title="Arrastra para redimensionar"></div>
+          </div>
+        </th>
+      </tr>
+    </thead>
+
+    <!-- Tbody -->
+    <tbody>
+      <tr *ngIf="paginatedData().length === 0" class="text-center">
+        <td [attr.colspan]="columns.length + (enableSelection ? 1 : 0)" class="text-muted">
+          <div class="my-3">
+            No hay datos disponibles
+          </div>
+        </td>
+      </tr>
+
+      <tr *ngFor="let row of paginatedData(); let i = index"
+        [ngClass]="{ 'table-active': enableSelection && isRowSelected(i) }">
+        <!-- Checkbox de selección -->
+        <td *ngIf="enableSelection">
+          <div class="form-check">
+            <input type="checkbox" class="form-check-input" [checked]="isRowSelected(i)"
+              (change)="toggleRowSelection(i)" [id]="'row-' + i" />
+            <label class="form-check-label" [for]="'row-' + i"></label>
+          </div>
+        </td>
+
+        <!-- Celdas de datos -->
+        <td *ngFor="let column of columns" [style.width]="getColumnWidth(column)" [ngClass]="getColumnClass(column)">
+          <ng-container *ngIf="cellTemplate; else defaultCell">
+            <ng-container *ngTemplateOutlet="cellTemplate; context: { $implicit: row, column: column }"></ng-container>
+          </ng-container>
+          <ng-template #defaultCell>
+            {{ getCellValue(row, column) }}
+          </ng-template>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Footer con paginación -->
+<c-row [gutter]="{gx:3}">
+  <c-col md="auto">
+      <c-pagination size="sm">
+        <li cPageItem [disabled]="currentPage() === 1" [active]="currentPage() === 1">
+          <span cPageLink (click)="goToPage(1)" style="cursor: pointer;">&laquo;</span>
+        </li>
+        <li cPageItem [disabled]="currentPage() === 1" [active]="currentPage() === 1">
+          <span cPageLink (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === totalPages()" style="cursor: pointer;">&lsaquo;</span>
+        </li>
+        <li *ngFor="let item of getPageNumbers()" cPageItem [active]="currentPage() === item">
+          <span cPageLink (click)="goToPage(item)" style="cursor: pointer;">{{ item }}</span>
+        </li>
+        <li cPageItem [disabled]="currentPage() === totalPages()" [active]="currentPage() === totalPages()">
+          <span cPageLink (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages()" style="cursor: pointer;">&rsaquo;</span>
+        </li>
+        <li cPageItem [disabled]="currentPage() === totalPages()" [active]="currentPage() === totalPages()">
+          <span cPageLink (click)="goToPage(totalPages())" style="cursor: pointer;">&raquo;</span>
+        </li>
+      </c-pagination>
+  </c-col>
+  <c-col md="auto">
+    <select cSelect sizing="sm" style="width: 70px" [value]="pageSize()" (change)="changePageSize(+$event.target.value)">
+      <option [value]="10">10</option>
+      <option [value]="25">25</option>
+      <option [value]="50">50</option>
+      <option [value]="100">100</option>
+    </select>
+  </c-col>
+  <c-col class="small text-muted mt-1">
+    Items por página
+  </c-col>
+  <c-col class="small text-end text-muted mt-1">
+    Página {{ currentPage() }} de {{ totalPages() }} ({{ displayRange() }} items)
+  </c-col>
+</c-row>

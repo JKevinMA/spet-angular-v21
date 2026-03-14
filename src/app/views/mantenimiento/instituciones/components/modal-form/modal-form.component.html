@@ -1,0 +1,69 @@
+<c-modal #addInstitucionModal backdrop="static" id="addInstitucionModal" [visible]="visible()"
+  (visibleChange)="onModalVisibleChange($event)">
+  <c-modal-header>
+    <h5 cModalTitle>{{ isEditing() ? 'Editar Institución' : 'Agregar Institución' }}</h5>
+    <button [cModalToggle]="addInstitucionModal.id" cButtonClose></button>
+  </c-modal-header>
+  <c-modal-body>
+    <form novalidate>
+      <c-row class="mb-2 g-2">
+        <c-col md="4">
+          <label cLabel for="idInstitucion">ID Institución</label>
+          <input type="number" [class.is-invalid]="isIdInstitucionInvalid()" id="idInstitucion" cFormControl
+            [formField]="registerForm.idInstitucion" sizing="sm" [readOnly]="isEditing()" />
+          @if(isIdInstitucionInvalid()) {
+          <div class="invalid-feedback d-block">
+            @for (error of registerForm.idInstitucion().errors(); track error) {
+            <div>{{ error.message }}</div>
+            }
+          </div>
+          }
+        </c-col>
+        <c-col md="8">
+          <label cLabel for="descripcion">Descripción</label>
+          <input type="text" id="descripcion" cFormControl [class.is-invalid]="isDescripcionInvalid()"
+            [formField]="registerForm.descripcion" sizing="sm" appUpperCase />
+          @if(isDescripcionInvalid()) {
+          <div class="invalid-feedback d-block">
+            @for (error of registerForm.descripcion().errors(); track error) {
+            <div>{{ error.message }}</div>
+            }
+          </div>
+          }
+        </c-col>
+      </c-row>
+      <c-row class="mb-2 g-2">
+        <c-col md="4">
+          <label cLabel for="integracionS3">Integración S3</label><br>
+          <c-form-check switch sizing="lg">
+            <input type="checkbox" cFormCheckInput id="integracionS3" [formField]="registerForm.integracionS3" />
+          </c-form-check>
+        </c-col>
+        <c-col md="8">
+          <label cLabel for="descripcionCorta">Descripción Corta</label>
+          <input [class.is-invalid]="isDescripcionCortaInvalid()" type="text" id="descripcionCorta" cFormControl
+            [formField]="registerForm.descripcionCorta" sizing="sm" appUpperCase />
+          @if(isDescripcionCortaInvalid()) {
+          <div class="invalid-feedback d-block">
+            @for (error of registerForm.descripcionCorta().errors(); track error) {
+            <div>{{ error.message }}</div>
+            }
+          </div>
+          }
+        </c-col>
+      </c-row>
+      <c-row>
+        <c-col md="4">
+          <label cLabel for="activo">Activo</label><br>
+          <c-form-check switch sizing="lg">
+            <input type="checkbox" cFormCheckInput id="activo" [formField]="registerForm.activo" />
+          </c-form-check>
+        </c-col>
+      </c-row>
+    </form>
+  </c-modal-body>
+  <c-modal-footer>
+    <button cButton color="primary" size="sm">Guardar</button>
+    <button cButton color="secondary" size="sm" [cModalToggle]="addInstitucionModal.id">Cancelar</button>
+  </c-modal-footer>
+</c-modal>

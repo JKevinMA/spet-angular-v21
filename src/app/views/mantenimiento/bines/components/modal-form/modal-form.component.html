@@ -1,0 +1,97 @@
+<c-modal #addBinModal backdrop="static" id="addBinModal" [visible]="visible()"
+  (visibleChange)="onModalVisibleChange($event)">
+  <c-modal-header>
+    <h5 cModalTitle>{{ isEditing() ? 'Editar Bin' : 'Agregar Bin' }}</h5>
+    <button [cModalToggle]="addBinModal.id" cButtonClose></button>
+  </c-modal-header>
+  <c-modal-body>
+    <form novalidate>
+      <c-row class="mb-2 g-2">
+        <c-col md="6">
+          <label cLabel for="idBin">ID Bin</label>
+          <input type="text" [class.is-invalid]="isFieldInvalid('idBin')" id="idBin" cFormControl
+            [formField]="registerForm.idBin" sizing="sm" />
+          @if(isFieldInvalid('idBin')) {
+          <div class="invalid-feedback d-block">
+            @for (error of registerForm.idBin().errors(); track error) {
+            <div>{{ error.message }}</div>
+            }
+          </div>
+          }
+        </c-col>
+        <c-col md="6">
+          <label cLabel for="idInstitucion">ID Institución</label>
+          <input type="number" id="idInstitucion" cFormControl [class.is-invalid]="isFieldInvalid('idInstitucion')"
+            [formField]="registerForm.idInstitucion" sizing="sm" />
+          @if(isFieldInvalid('idInstitucion')) {
+          <div class="invalid-feedback d-block">
+            @for (error of registerForm.idInstitucion().errors(); track error) {
+            <div>{{ error.message }}</div>
+            }
+          </div>
+          }
+        </c-col>
+      </c-row>
+
+      <c-row class="mb-2 g-2">
+        <c-col md="12">
+          <label cLabel for="descripcion">Descripción</label>
+          <input type="text" id="descripcion" cFormControl [class.is-invalid]="isFieldInvalid('descripcion')"
+            [formField]="registerForm.descripcion" sizing="sm" appUpperCase />
+          @if(isFieldInvalid('descripcion')) {
+          <div class="invalid-feedback d-block">
+            @for (error of registerForm.descripcion().errors(); track error) {
+            <div>{{ error.message }}</div>
+            }
+          </div>
+          }
+        </c-col>
+      </c-row>
+
+      <c-row class="mb-2 g-2">
+        <c-col md="6">
+          <label cLabel for="idMembresia">ID Membresía</label>
+          <input type="text" id="idMembresia" cFormControl [formField]="registerForm.idMembresia" sizing="sm"
+            appUpperCase />
+        </c-col>
+        <c-col md="6">
+          <label cLabel for="descMembresia">Membresía (Desc)</label>
+          <input type="text" id="descMembresia" cFormControl [formField]="registerForm.descMembresia" sizing="sm"
+            appUpperCase />
+        </c-col>
+      </c-row>
+
+      <c-row class="mb-2 g-2">
+        <c-col md="6">
+          <label cLabel for="idProducto">ID Producto</label>
+          <input type="text" id="idProducto" cFormControl [formField]="registerForm.idProducto" sizing="sm"
+            appUpperCase />
+        </c-col>
+        <c-col md="6">
+          <label cLabel for="descProducto">Producto (Desc)</label>
+          <input type="text" id="descProducto" cFormControl [formField]="registerForm.descProducto" sizing="sm"
+            appUpperCase />
+        </c-col>
+      </c-row>
+
+      <c-row class="mb-2 g-2">
+        <c-col md="6">
+          <label cLabel for="top">Top</label><br>
+          <c-form-check switch sizing="lg">
+            <input type="checkbox" cFormCheckInput id="top" [formField]="registerForm.top" />
+          </c-form-check>
+        </c-col>
+        <c-col md="6">
+          <label cLabel for="activo">Activo</label><br>
+          <c-form-check switch sizing="lg">
+            <input type="checkbox" cFormCheckInput id="activo" [formField]="registerForm.activo" />
+          </c-form-check>
+        </c-col>
+      </c-row>
+    </form>
+  </c-modal-body>
+  <c-modal-footer>
+    <button cButton color="primary" size="sm" (click)="save()">{{ isEditing() ? 'Actualizar' : 'Guardar' }}</button>
+    <button cButton color="secondary" size="sm" [cModalToggle]="addBinModal.id">Cancelar</button>
+  </c-modal-footer>
+</c-modal>

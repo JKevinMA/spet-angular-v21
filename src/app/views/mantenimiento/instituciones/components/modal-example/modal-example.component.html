@@ -1,0 +1,13 @@
+<c-modal size="lg" [visible]="true">
+    <c-modal-header>
+        <h5 cModalTitle>Example</h5>
+        <button cButtonClose (click)="bsModalRef.hide('Cerrado desde la X')"></button>
+    </c-modal-header>
+    <c-modal-body>
+        Hola {{nombre}}
+    </c-modal-body>
+    <c-modal-footer>
+        <button cButton color="primary" size="sm" (click)="bsModalRef.close('Aceptado!')">Aceptar</button>
+        <button cButton color="secondary" size="sm" (click)="bsModalRef.hide(false)">Cerrar</button>
+    </c-modal-footer>
+</c-modal>

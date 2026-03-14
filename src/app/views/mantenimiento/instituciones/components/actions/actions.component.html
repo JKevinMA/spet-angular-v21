@@ -1,0 +1,10 @@
+<c-row class="justify-content-center align-items-center g-1">
+  <c-col class="col-auto">
+    <button (click)="onDownloadClick()" [loading]="loadingDownload()" cTooltip="Descargar Parámetros Configurados" disabledOnLoading size="sm"
+      variant="ghost" color="primary" cLoadingButton><i class="bi bi-file-earmark-arrow-down-fill"></i></button>
+  </c-col>
+  <c-col class="col-auto">
+    <button (click)="onConfigClick()" cTooltip="Configurar Parámetros" size="sm" variant="ghost" color="primary"
+      cButton><i class="bi bi-gear-fill"></i></button>
+  </c-col>
+</c-row>
